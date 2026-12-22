@@ -283,3 +283,6 @@ modal.addEventListener("click", e => {
         modal.style.display = "none";
     }
 });
+
+/* Année du copyright à jour automatiquement */
+document.querySelectorAll("[data-annee]").forEach(el => { el.textContent = new Date().getFullYear(); });

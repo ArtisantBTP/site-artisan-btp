@@ -122,3 +122,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     }
   });
 });
+
+/* Année du copyright à jour automatiquement */
+document.querySelectorAll("[data-annee]").forEach(el => { el.textContent = new Date().getFullYear(); });
