@@ -71,4 +71,11 @@ async function renderServicesPage() {
   }
 }
 
-renderServicesPage();
+/* Arrivée depuis une carte de l'accueil (services.html#carrelage) : on se replace
+   sur la bonne prestation une fois les textes et les images chargés. */
+function allerALaPrestation() {
+  const cible = location.hash && document.getElementById(location.hash.slice(1));
+  if (cible) cible.scrollIntoView({ behavior: 'instant' });
+}
+renderServicesPage().then(allerALaPrestation);
+window.addEventListener('load', allerALaPrestation);

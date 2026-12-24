@@ -79,7 +79,8 @@
   <!-- HERO -->
   <section class="hero" id="accueil">
     <div class="hero__overlay"></div>
-    <div class="hero__content container">
+    <div class="hero__inner container">
+    <div class="hero__content">
       <h1 class="hero__title">
         <span class="hero__title-main">ARTISAN</span>
         <span class="hero__title-sub">Rénovation intérieure tous corps d'état</span>
@@ -89,6 +90,9 @@
         <a href="#contact" class="btn btn--primary">Demander un devis gratuit</a>
         <a href="services.html" class="btn btn--ghost">Nos prestations</a>
       </div>
+    </div>
+    <!-- Animation : scène 3D de js/hero-3d.js (secours : js/hero-anim.js) -->
+    <div class="hero__scene" id="heroScene"></div>
     </div>
     <div class="hero__stats">
       <div class="container">
@@ -116,37 +120,97 @@
 
   <!-- SERVICES -->
   <!-- CE QU'ON FAIT — section fusionnée services + réalisations -->
-  <section class="apercu" id="apercu">
-    <div class="container apercu__inner">
-
-      <div class="apercu__col apercu__col--services reveal-left">
-        <p class="section-eyebrow">Nos prestations</p>
-        <h2 class="section-title">Une expertise complète<br>en rénovation intérieure</h2>
+  <section class="prestas" id="apercu">
+    <div class="container">
+      <div class="prestas__tete reveal">
+        <div>
+          <p class="section-eyebrow">Nos prestations</p>
+          <h2 class="section-title">Une expertise complète<br>en rénovation intérieure</h2>
+        </div>
         <p class="apercu__text">Peinture, BA13, plâtrerie, carrelage, plomberie, électricité, rénovation complète : nous coordonnons tous les corps de métier pour un chantier clé en main, du devis à la livraison.</p>
-        <ul class="apercu__tags">
-          <li>Peinture intérieure</li>
-          <li>Pose de BA13</li>
-          <li>Plâtrerie et enduits</li>
-          <li>Carrelage et faïence</li>
-          <li>Plomberie</li>
-          <li>Électricité</li>
-          <li>Rénovation &amp; Décoration</li>
-        </ul>
-        <a href="services.html" class="btn btn--primary">Voir tous nos services</a>
       </div>
+      <div class="prestas__grille">
+        <a class="presta reveal" href="services.html#peinture">
+          <img src="images/service-peinture.jpg" alt="" loading="lazy" />
+          <span>Peinture intérieure</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#ba13">
+          <img src="images/service-ba13.jpg" alt="" loading="lazy" />
+          <span>Pose de BA13</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#platrerie">
+          <img src="images/service-platrerie.jpg" alt="" loading="lazy" />
+          <span>Plâtrerie et enduits</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#carrelage">
+          <img src="images/service-carrelage.jpg" alt="" loading="lazy" />
+          <span>Carrelage et faïence</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#plomberie">
+          <img src="images/service-plomberie.jpg" alt="" loading="lazy" />
+          <span>Plomberie</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#electricite">
+          <img src="images/service-electricite.jpg" alt="" loading="lazy" />
+          <span>Électricité</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="presta reveal" href="services.html#renovation">
+          <img src="images/service-renovation.jpg" alt="" loading="lazy" />
+          <span>Rénovation &amp; Décoration</span>
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <a href="services.html" class="btn btn--primary">Voir tous nos services</a>
+    </div>
+  </section>
 
-      <div class="apercu__col apercu__col--realisations reveal-right">
+  <section class="defile" id="defile">
+    <div class="container defile__tete reveal">
+      <div>
         <p class="section-eyebrow">Nos réalisations</p>
         <h2 class="section-title">Chaque photo raconte une transformation</h2>
-        <div class="apercu__photos">
-          <img src="images/projet3.jpg" alt="Cuisine rénovation complète" loading="lazy" />
-          <img src="images/projet1.jpg" alt="Salon peinture gris bleuté" loading="lazy" />
-          <img src="images/projet5.jpg" alt="Séjour faux plafond BA13" loading="lazy" />
-        </div>
-        <a href="realisations.html" class="btn btn--white">Voir toutes nos réalisations</a>
       </div>
-
+      <a href="realisations.html" class="btn btn--white">Voir toutes nos réalisations</a>
     </div>
+    <div class="defile__piste" id="defilePiste" tabindex="0" role="group" aria-label="Photos de réalisations">
+      <div class="defile__serie">
+        <button class="defile__photo" type="button">
+          <img src="images/projet1.jpg" alt="Faux plafond lumineux et murs décoratifs" />
+        </button>
+        <button class="defile__photo defile__photo--large" type="button">
+          <img src="images/realisation-1.jpg" alt="Salon peinture" />
+          <span>Salon — Paris 15e</span>
+        </button>
+        <button class="defile__photo" type="button">
+          <img src="images/projet4.jpg" alt="Plafond avec bandes LED encastrées" />
+        </button>
+        <button class="defile__photo defile__photo--large" type="button">
+          <img src="images/realisation-3.jpg" alt="Rénovation cuisine" />
+          <span>Appartement — Évry-Courcouronnes</span>
+        </button>
+        <button class="defile__photo" type="button">
+          <img src="images/projet6.jpg" alt="Plafond suspendu bleu avec éclairage indirect" />
+        </button>
+        <button class="defile__photo defile__photo--large" type="button">
+          <img src="images/realisation-4.jpg" alt="Chambre peinture" />
+          <span>Chambre — Corbeil-Essonnes</span>
+        </button>
+        <button class="defile__photo" type="button">
+          <img src="images/projet3.jpg" alt="Plafond décoratif à caissons" />
+        </button>
+        <button class="defile__photo defile__photo--large" type="button">
+          <img src="images/realisation-2.jpg" alt="Cloison BA13" />
+          <span>Cloison — Essonne (91)</span>
+        </button>
+      </div>
+    </div>
+    <div class="container"><button class="defile__pause" id="defilePause" type="button" hidden>Mettre en pause</button></div>
   </section>
 
 
@@ -184,10 +248,10 @@
   <section class="temoignage">
     <div class="container">
       <blockquote class="temoignage__quote reveal">
-        <p style="white-space: nowrap;">
-          Votre intérieur transformé.<br>
-          Vos délais respectés.<br>
-          Votre budget maîtrisé.
+        <p class="engagement">
+          <span>Votre intérieur transformé.</span>
+          <span>Vos délais respectés.</span>
+          <span>Votre budget maîtrisé.</span>
         </p>
         <p class="temoignage__sub">C'est notre engagement à chaque chantier.</p>
         ARTISAN BTP — Île-de-France
@@ -447,6 +511,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script src="js/main.js"></script>
+  <script src="js/accueil.js"></script>
+  <script src="js/hero-anim.js"></script>
+  <script src="js/hero-3d.js" defer></script>
   <script src="js/chatbot.js"></script>
 
 </body>

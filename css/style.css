@@ -222,6 +222,30 @@ ul { list-style: none; }
   max-width: 750px;
 }
 
+/* Texte à gauche, animation à droite */
+.hero__inner {
+  position: relative; z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 3rem;
+}
+.hero__scene svg { display: block; width: 100%; height: auto; }
+.hero__scene canvas { display: block; width: 100%; aspect-ratio: 1; margin-top: -15.25%; pointer-events: none; }
+.hero__etape { text-align: center; margin-top: 0.75rem; min-height: 2.4rem; }
+.hero__etape span {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+  color: #fff; font-size: 0.95rem; font-weight: 600;
+}
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 0; padding-bottom: 2.5rem; }
+  .hero__scene { width: 100%; max-width: 480px; margin: 0 auto; }
+}
+
 .hero__title {
   display: flex;
   flex-direction: column;
@@ -784,3 +808,87 @@ select { cursor: pointer; }
         opacity:1;
     }
 }
+
+/* ==========================================================================
+   ACCUEIL — étapes 3D, cartes prestations, galerie défilante, engagement
+   ========================================================================== */
+.service-page { scroll-margin-top: 110px; }
+
+.hero__etapes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin: 0.75rem 0 1.75rem; }
+.hero__etapes button {
+  position: relative; overflow: hidden;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+  background: transparent; color: rgba(255,255,255,0.8);
+  font: 600 0.8rem var(--font); cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.hero__etapes button:hover { border-color: #fff; color: #fff; }
+.hero__etapes button[aria-current] { background: #fff; border-color: #fff; color: var(--navy); }
+.hero__etapes button:focus-visible, .defile__photo:focus-visible, .defile__pause:focus-visible, .presta:focus-visible { outline: 3px solid #f2a93b; outline-offset: 3px; }
+
+.prestas { padding: 6rem 0; background: var(--grey-100); }
+.prestas__tete { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 2.5rem; }
+.prestas__grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2.5rem; }
+.presta {
+  position: relative; overflow: hidden; height: 270px;
+  border-radius: 14px; background: var(--navy); color: #fff; text-decoration: none;
+}
+.presta:last-child { grid-column: span 2; }
+.presta img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+.presta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,15,58,0.92) 0%, rgba(8,15,58,0.35) 45%, rgba(8,15,58,0.05) 100%); transition: background-color 0.4s ease; }
+.presta span, .presta svg { position: absolute; z-index: 1; bottom: 1.2rem; }
+.presta span { left: 1.25rem; right: 3.5rem; font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+.presta svg { right: 1.2rem; opacity: 0; transform: translateX(-10px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.presta:hover img, .presta:focus-visible img { transform: scale(1.08); }
+.presta:hover::after, .presta:focus-visible::after { background-color: rgba(30,79,216,0.35); }
+.presta:hover svg, .presta:focus-visible svg { opacity: 1; transform: none; }
+
+.defile { padding: 5.5rem 0 4rem; background: var(--navy-dark); overflow: hidden; }
+.defile__tete { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.5rem; }
+.defile .section-eyebrow { color: rgba(255,255,255,0.65); }
+.defile .section-title { color: #fff; }
+.defile .btn { flex-shrink: 0; }
+.defile__piste { display: flex; overflow-x: auto; scrollbar-width: none; }
+.defile__piste::-webkit-scrollbar { display: none; }
+.defile__serie { display: flex; flex-shrink: 0; gap: 1.1rem; padding-right: 1.1rem; }
+.defile__photo {
+  position: relative; overflow: hidden; flex-shrink: 0;
+  width: 310px; height: 430px; padding: 0; border: 0; border-radius: 14px;
+  background: var(--navy); cursor: zoom-in;
+}
+.defile__photo--large { width: 560px; }
+.defile__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.defile__photo:hover img { transform: scale(1.05); }
+/* masque la marque du téléphone en bas de cette photo */
+.defile__photo img[src$="projet1.jpg"] { height: 116%; object-position: 50% 0; }
+.defile__photo span {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.25rem 1.1rem;
+  background: linear-gradient(to top, rgba(8,15,58,0.85), rgba(8,15,58,0));
+  color: #fff; font: 600 1rem var(--font); text-align: left;
+}
+.defile__pause { margin-top: 1.5rem; padding: 0.4rem 0; border: 0; background: none; color: rgba(255,255,255,0.75); font: 500 0.88rem var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.defile__pause:hover { color: #fff; }
+
+.temoignage__quote { max-width: 1160px; }
+.temoignage__quote p.engagement {
+  font-size: clamp(1.45rem, 6vw, 4.4rem); font-weight: 800; font-style: normal;
+  line-height: 1.18; letter-spacing: -0.03em; margin: 1rem 0 2.5rem;
+}
+.engagement span { display: block; white-space: nowrap; color: rgba(13,27,94,calc(0.16 + 0.84 * var(--allume, 1))); transform: translateX(calc((1 - var(--allume, 1)) * -24px)); }
+
+@media (max-width: 900px) {
+  .prestas__tete { grid-template-columns: 1fr; gap: 0.5rem; }
+  .prestas__grille { grid-template-columns: repeat(2, 1fr); }
+  .defile__tete { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+}
+@media (max-width: 600px) {
+  .prestas, .defile { padding: 4rem 0; }
+  .prestas__grille { gap: 0.7rem; }
+  .presta { height: 190px; border-radius: 12px; }
+  .presta span { left: 0.9rem; right: 0.9rem; bottom: 0.9rem; font-size: 0.98rem; }
+  .presta svg { display: none; }
+  .defile__photo { width: 235px; height: 330px; }
+  .defile__photo--large { width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .presta img, .defile__photo img { transition: none; } }
