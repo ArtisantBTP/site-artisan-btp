@@ -191,8 +191,8 @@ if (form) {
 
     // Choisir le bon template et destinataire selon l'interlocuteur
     const templateId   = interlocuteur === 'massinissa' ? EMAILJS_TEMPLATE_YADEL : EMAILJS_TEMPLATE_ANDRE;
-    const nomContact   = interlocuteur === 'massinissa' ? 'Massinissa Yadel'     : 'André Bertrand';
-    const emailContact = interlocuteur === 'massinissa' ? 'yadelmassinissa@gmail.com' : 'andre.bertrand@artisant-btp.fr';
+    const nomContact   = interlocuteur === 'massinissa' ? 'Massinissa Yadel'     : 'André Maury';
+    const emailContact = interlocuteur === 'massinissa' ? 'yadelmassinissa@gmail.com' : 'andremaury1957@gmail.com';
 
     // Paramètres envoyés au template EmailJS
     // Ces noms de variables doivent correspondre aux {{variables}} dans ton template EmailJS
@@ -225,7 +225,7 @@ if (form) {
 
     } catch (err) {
       console.error('EmailJS error:', err);
-      alert(`❌ Erreur lors de l'envoi. Veuillez contacter ${nomContact} directement :\n📞 ${interlocuteur === 'massinissa' ? '07 80 86 17 39' : '06 12 34 56 78'}`);
+      alert(`❌ Erreur lors de l'envoi. Veuillez contacter ${nomContact} directement :\n📞 ${interlocuteur === 'massinissa' ? '07 80 86 17 39' : '06 85 07 98 50'}`);
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="2" width="15" height="14" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 1.5v2M13 1.5v2M1.5 7h15" stroke="currentColor" stroke-width="1.3"/></svg> Envoyer ma demande de RDV';
