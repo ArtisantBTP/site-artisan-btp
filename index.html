@@ -371,10 +371,10 @@
       </div>
 
       <form class="contact__form" id="contactForm" novalidate>
-        <h3 class="contact__form-title">Planifier un rendez-vous</h3>
+        <h3 class="contact__form-title">Votre demande</h3>
 
         <div class="form__group">
-          <label>Avec qui souhaitez-vous un rendez-vous ?</label>
+          <label>À qui souhaitez-vous vous adresser ? *</label>
           <div class="form__radio-group">
             <label class="form__radio">
               <input type="radio" name="interlocuteur" value="andre" id="radioAndre" />
@@ -383,6 +383,21 @@
             <label class="form__radio">
               <input type="radio" name="interlocuteur" value="massinissa" id="radioMassinissa" />
               <span class="form__radio-box">Massinissa Yadel</span>
+            </label>
+          </div>
+          <p class="form__alerte" id="interlocuteurAlerte" role="alert" hidden>Choisissez d'abord un interlocuteur.</p>
+        </div>
+
+        <div class="form__group">
+          <label>Que préférez-vous ?</label>
+          <div class="form__radio-group">
+            <label class="form__radio">
+              <input type="radio" name="mode" value="message" id="modeMessage" checked />
+              <span class="form__radio-box">Envoyer un message</span>
+            </label>
+            <label class="form__radio">
+              <input type="radio" name="mode" value="rdv" id="modeRdv" />
+              <span class="form__radio-box">Prendre rendez-vous</span>
             </label>
           </div>
         </div>
@@ -403,11 +418,11 @@
           <input type="email" id="email" name="email" placeholder="jean@exemple.fr" required />
         </div>
 
-        <div class="form__group">
+        <div class="form__group" id="blocRdv" hidden>
           <label>Choisissez un créneau disponible *</label>
           <p class="form__calendly-hint" id="calendlyHint">Sélectionnez d'abord un interlocuteur ci-dessus.</p>
-          <div id="calendlyWidget" class="calendly-inline-widget"></div>
-          <input type="hidden" id="rdvDateTime" name="rdvDateTime" required />
+          <div id="calendlyWidget" class="calendly-zone"></div>
+          <input type="hidden" id="rdvDateTime" name="rdvDateTime" />
         </div>
 
         <div class="form__group">

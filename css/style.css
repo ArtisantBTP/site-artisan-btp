@@ -472,8 +472,11 @@ ul { list-style: none; }
 
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .form__calendly-hint { font-size: 0.85rem; color: var(--navy, #1b2a4a); opacity: 0.65; margin: 0; }
-.calendly-inline-widget { min-width: 280px; height: 630px; border-radius: 10px; overflow: hidden; }
-.calendly-inline-widget.is-empty { display: flex; align-items: center; justify-content: center; height: 80px; background: #f4f5f7; color: #8a8f98; font-size: 0.9rem; }
+.calendly-zone { min-width: 280px; height: 630px; border-radius: 10px; overflow: hidden; }
+.form__group[hidden] { display: none; }
+.form__alerte { font-size: 0.85rem; font-weight: 500; color: #c62828; margin: 0; }
+.calendly-zone:empty { display: none; }
+.calendly-zone.is-empty { display: flex; align-items: center; justify-content: center; height: 80px; background: #f4f5f7; color: #8a8f98; font-size: 0.9rem; }
 .form__group { display: flex; flex-direction: column; gap: 0.3rem; }
 
 label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--grey-800); }

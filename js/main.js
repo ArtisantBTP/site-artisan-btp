@@ -82,6 +82,21 @@ const radioMassinissa = document.getElementById('radioMassinissa');
 const calendlyWidget  = document.getElementById('calendlyWidget');
 const calendlyHint    = document.getElementById('calendlyHint');
 const rdvDateTimeInput = document.getElementById('rdvDateTime');
+const modeMessage     = document.getElementById('modeMessage');
+const modeRdv         = document.getElementById('modeRdv');
+const blocRdv         = document.getElementById('blocRdv');
+const interlocuteurAlerte = document.getElementById('interlocuteurAlerte');
+
+/* Le client choisit : envoyer un message (par défaut) ou prendre rendez-vous.
+   Le calendrier ne s'affiche que dans le second cas. */
+function majMode() {
+  if (!blocRdv) return;
+  blocRdv.hidden = !modeRdv.checked;
+  const contact = document.querySelector('input[name="interlocuteur"]:checked')?.value;
+  // On ne recharge pas le calendrier si un créneau vient d'être réservé
+  if (modeRdv.checked && contact && !rdvDateTimeInput.value) loadCalendly(contact);
+}
+[modeMessage, modeRdv].forEach(radio => radio?.addEventListener('change', majMode));
 
 /* Charge le calendrier Calendly du bon interlocuteur dans le widget */
 function loadCalendly(contact) {
@@ -92,6 +107,7 @@ function loadCalendly(contact) {
   rdvDateTimeInput.value = '';
   calendlyWidget.innerHTML = '';
   calendlyHint.textContent = '';
+  if (!modeRdv.checked) return;
 
   if (window.Calendly) {
     window.Calendly.initInlineWidget({
@@ -118,11 +134,14 @@ window.addEventListener('message', (e) => {
 function selectInterlocuteur(contact) {
   if (contact === 'andre' && radioAndre)                radioAndre.checked = true;
   else if (contact === 'massinissa' && radioMassinissa) radioMassinissa.checked = true;
+  if (interlocuteurAlerte) interlocuteurAlerte.hidden = true;
+  if (modeRdv) modeRdv.checked = true;
+  if (blocRdv) blocRdv.hidden = false;
   loadCalendly(contact);
 }
 
 [radioAndre, radioMassinissa].forEach(radio => {
-  radio?.addEventListener('change', (e) => loadCalendly(e.target.value));
+  radio?.addEventListener('change', (e) => { interlocuteurAlerte.hidden = true; loadCalendly(e.target.value); });
 });
 
 rdvBtns.forEach(btn => {
@@ -151,23 +170,23 @@ if (form) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Un interlocuteur doit être sélectionné (condition pour charger le bon Calendly)
+    // Un interlocuteur doit être sélectionné (destinataire du message, et du bon Calendly)
     if (!form.querySelector('input[name="interlocuteur"]:checked')) {
-      calendlyHint.textContent = '⚠️ Choisissez d\'abord un interlocuteur.';
-      calendlyHint.style.color = '#e53935';
+      interlocuteurAlerte.hidden = false;
+      interlocuteurAlerte.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
-    // Le créneau doit avoir été réservé via Calendly avant l'envoi
-    if (!rdvDateTimeInput.value) {
-      calendlyHint.textContent = '⚠️ Sélectionnez un créneau disponible dans le calendrier ci-dessus.';
+    // Seulement si le client veut un rendez-vous : le créneau doit être réservé avant l'envoi
+    if (modeRdv.checked && !rdvDateTimeInput.value) {
+      calendlyHint.textContent = '⚠️ Sélectionnez un créneau disponible dans le calendrier ci-dessous.';
       calendlyHint.style.color = '#e53935';
       calendlyWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
     // Validation des autres champs obligatoires
-    const required = form.querySelectorAll('[required]:not(#rdvDateTime)');
+    const required = form.querySelectorAll('[required]');
     let valid = true;
     required.forEach(field => {
       field.style.borderColor = '';
@@ -202,7 +221,9 @@ if (form) {
       from_name:      nom,
       from_email:     email,
       from_tel:       tel,
-      rdv_creneau:    'Réservé via l\'agenda en ligne (voir invitation Calendly)',
+      rdv_creneau:    rdvDateTimeInput.value
+        ? 'Réservé via l\'agenda en ligne (voir invitation Calendly)'
+        : 'Pas de rendez-vous demandé : répondre au message',
       rdv_type:       type,
       message:        message,
       interlocuteur:  nomContact
@@ -215,8 +236,10 @@ if (form) {
     try {
       await emailjs.send(EMAILJS_SERVICE_ID, templateId, templateParams);
 
-      // Succès — le créneau est déjà confirmé dans l'agenda via Calendly
+      // Succès — un éventuel créneau est déjà confirmé dans l'agenda via Calendly
       form.reset();
+      rdvDateTimeInput.value = '';   // reset() ne vide pas les champs cachés
+      majMode();
       calendlyWidget.innerHTML = '';
       calendlyHint.textContent = "Sélectionnez d'abord un interlocuteur ci-dessus.";
       calendlyHint.style.color = '';
@@ -228,7 +251,7 @@ if (form) {
       alert(`❌ Erreur lors de l'envoi. Veuillez contacter ${nomContact} directement :\n📞 ${interlocuteur === 'massinissa' ? '07 80 86 17 39' : '06 85 07 98 50'}`);
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="2" width="15" height="14" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 1.5v2M13 1.5v2M1.5 7h15" stroke="currentColor" stroke-width="1.3"/></svg> Envoyer ma demande de RDV';
+      submitBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1.5" y="2" width="15" height="14" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 1.5v2M13 1.5v2M1.5 7h15" stroke="currentColor" stroke-width="1.3"/></svg> Envoyer ma demande';
     }
   });
 }
