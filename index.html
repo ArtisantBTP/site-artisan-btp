@@ -18,6 +18,7 @@
   <link rel="icon" type="image/png" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/favicon-180.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/transformation.css" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
 {
@@ -115,6 +116,28 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORMATION — une pièce se rénove au défilement (js/transformation.js) -->
+  <div class="transfo-intro">
+    <div class="container reveal">
+      <h2 class="transfo-intro__titre">De la pièce brute<br>à la pièce terminée</h2>
+      <p class="transfo-intro__texte">Faites défiler pour suivre les étapes d'une rénovation.</p>
+    </div>
+  </div>
+  <section class="transfo" id="transformation" aria-label="Les étapes d'une rénovation">
+    <div class="transfo__vue">
+      <canvas class="transfo__toile" id="transfoToile" role="img" aria-label="Un salon en travaux se transforme, des murs bruts à la pièce terminée"></canvas>
+      <div class="transfo__texte">
+        <div class="container">
+          <p class="transfo__titre" id="transfoTitre">La pièce brute</p>
+          <p class="transfo__desc" id="transfoDesc">Murs abîmés, sol usé, câbles apparents : on part de l'existant.</p>
+          <p class="transfo__note">Illustration générée par IA</p>
+        </div>
+      </div>
+      <div class="transfo__voile" id="transfoVoile"></div>
+      <div class="transfo__barre" id="transfoBarre"></div>
     </div>
   </section>
 
@@ -508,6 +531,7 @@
   </div>
 
   <!-- SCRIPTS — toujours en dernier, après tout le HTML -->
+  <script src="js/transformation.js"></script> <!-- avant les scripts externes : ne dépend pas de leur chargement -->
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script src="js/main.js"></script>

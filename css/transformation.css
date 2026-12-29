@@ -1,0 +1,45 @@
+/* ===== TRANSFORMATION AU DÉFILEMENT (accueil) ===== */
+/* overflow-x: hidden sur body empêche position: sticky ; clip masque pareil sans ce défaut */
+body { overflow-x: clip; }
+
+/* Passage en douceur : le bleu du haut de page descend vers le bleu nuit, d'où la photo émerge */
+.hero__stats { background: linear-gradient(to bottom, rgba(8,15,58,0), var(--navy-dark) 92%); border-top-color: transparent; }
+/* grands écrans : prolonge le bleu nuit s'il reste de la place sous les chiffres */
+.hero__stats::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: var(--navy-dark); }
+.transfo-intro { background: var(--navy-dark); color: #fff; padding: clamp(4rem, 12vh, 8rem) 0 clamp(2.5rem, 7vh, 5rem); text-align: center; }
+.transfo-intro { position: relative; z-index: 1; }
+.transfo-intro::after { /* fond le bord haut de la photo, puis s'en va avec le défilement */
+  content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 32vh; pointer-events: none;
+  background: linear-gradient(to bottom, var(--navy-dark), rgba(8,15,58,.62) 35%, rgba(8,15,58,.2) 70%, transparent);
+}
+.transfo-intro__titre { font-size: clamp(1.9rem, 4.4vw, 3.4rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.transfo-intro__texte { margin-top: 1rem; font-size: 1.05rem; color: #C9D5F5; }
+
+.transfo { position: relative; height: 400vh; background: var(--navy-dark); --menu: 120px; --bas: 0px; }
+.transfo__vue {
+  position: sticky; top: var(--menu);
+  height: calc(100vh - var(--menu) - var(--bas));
+  height: calc(100svh - var(--menu) - var(--bas));
+  overflow: hidden;
+}
+.transfo__toile { position: absolute; inset: 0; width: 100%; height: 100%; }
+.transfo__vue::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 62% 64% at 0 100%, rgba(8,15,58,.94), rgba(8,15,58,.62) 45%, transparent),
+    linear-gradient(to top, rgba(8,15,58,.5), transparent 12%);
+}
+.transfo__texte { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(1.75rem, 6vh, 4rem); color: #fff; }
+.transfo__titre { font-size: clamp(1.8rem, 4.2vw, 3.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.transfo__desc { margin-top: .6rem; max-width: 34em; font-size: clamp(1rem, 1.3vw, 1.15rem); color: #E3E8FB; }
+.transfo__note { margin-top: 1rem; font-size: .8rem; color: #C9D5F5; }
+.transfo__voile { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--navy-dark), rgba(8,15,58,.55) 45%, rgba(8,15,58,.25)); }
+.transfo__barre { position: absolute; z-index: 2; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+
+@media (max-width: 768px) {
+  .transfo { --menu: 95px; --bas: 56px; height: 340vh; }
+  .transfo__toile { height: 72%; }
+  .transfo__vue::after { background: linear-gradient(to top, var(--navy-dark) 28%, transparent 52%); }
+  .transfo__texte { padding-right: 4rem; bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .transfo__voile { display: none; } .transfo { height: auto; } .transfo__vue { position: relative; top: 0; } }
